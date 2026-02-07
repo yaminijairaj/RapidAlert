@@ -1,0 +1,141 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+@layer base {
+  :root {
+    --background: 222 47% 8%;
+    --foreground: 210 40% 98%;
+
+    --card: 222 47% 11%;
+    --card-foreground: 210 40% 98%;
+
+    --popover: 222 47% 11%;
+    --popover-foreground: 210 40% 98%;
+
+    --primary: 199 89% 48%;
+    --primary-foreground: 222 47% 8%;
+
+    --secondary: 222 47% 16%;
+    --secondary-foreground: 210 40% 98%;
+
+    --muted: 222 47% 14%;
+    --muted-foreground: 215 20% 65%;
+
+    --accent: 199 89% 48%;
+    --accent-foreground: 222 47% 8%;
+
+    --destructive: 0 72% 51%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 222 47% 18%;
+    --input: 222 47% 18%;
+    --ring: 199 89% 48%;
+
+    --radius: 0.75rem;
+
+    /* Alert severity colors */
+    --alert-critical: 0 72% 51%;
+    --alert-critical-foreground: 210 40% 98%;
+    --alert-warning: 38 92% 50%;
+    --alert-warning-foreground: 222 47% 8%;
+    --alert-moderate: 45 93% 47%;
+    --alert-moderate-foreground: 222 47% 8%;
+    --alert-safe: 142 71% 45%;
+    --alert-safe-foreground: 222 47% 8%;
+    --alert-info: 199 89% 48%;
+    --alert-info-foreground: 222 47% 8%;
+
+    /* Status colors */
+    --status-active: 0 72% 51%;
+    --status-standby: 38 92% 50%;
+    --status-clear: 142 71% 45%;
+
+    /* Gradients */
+    --gradient-critical: linear-gradient(135deg, hsl(0 72% 51%) 0%, hsl(0 72% 35%) 100%);
+    --gradient-warning: linear-gradient(135deg, hsl(38 92% 50%) 0%, hsl(25 95% 45%) 100%);
+    --gradient-safe: linear-gradient(135deg, hsl(142 71% 45%) 0%, hsl(142 71% 35%) 100%);
+    --gradient-card: linear-gradient(135deg, hsl(222 47% 13%) 0%, hsl(222 47% 10%) 100%);
+    --gradient-hero: linear-gradient(180deg, hsl(222 47% 12%) 0%, hsl(222 47% 6%) 100%);
+
+    /* Shadows */
+    --shadow-glow-critical: 0 0 20px hsl(0 72% 51% / 0.4);
+    --shadow-glow-warning: 0 0 20px hsl(38 92% 50% / 0.4);
+    --shadow-glow-safe: 0 0 20px hsl(142 71% 45% / 0.4);
+    --shadow-card: 0 4px 24px hsl(222 47% 4% / 0.5);
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans antialiased;
+    font-family: 'Inter', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/80 backdrop-blur-xl border border-border/50;
+  }
+
+  .glow-critical {
+    box-shadow: var(--shadow-glow-critical);
+  }
+
+  .glow-warning {
+    box-shadow: var(--shadow-glow-warning);
+  }
+
+  .glow-safe {
+    box-shadow: var(--shadow-glow-safe);
+  }
+
+  .gradient-critical {
+    background: var(--gradient-critical);
+  }
+
+  .gradient-warning {
+    background: var(--gradient-warning);
+  }
+
+  .gradient-safe {
+    background: var(--gradient-safe);
+  }
+
+  .gradient-card {
+    background: var(--gradient-card);
+  }
+
+  .animate-pulse-slow {
+    animation: pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  .animate-alert-pulse {
+    animation: alertPulse 2s ease-in-out infinite;
+  }
+
+  @keyframes alertPulse {
+    0%, 100% {
+      opacity: 1;
+      transform: scale(1);
+    }
+    50% {
+      opacity: 0.8;
+      transform: scale(1.02);
+    }
+  }
+
+  .safe-area-bottom {
+    padding-bottom: env(safe-area-inset-bottom, 0);
+  }
+
+  .safe-area-top {
+    padding-top: env(safe-area-inset-top, 0);
+  }
+}

@@ -1,0 +1,12 @@
+# Node
+node_modules/
+dist/
+build/
+
+# Flutter
+mobile/.dart_tool/
+mobile/.idea/
+mobile/build/
+mobile/android/.gradle
+mobile/ios/.symlinks
+mobile/flutter_app_code.dart
